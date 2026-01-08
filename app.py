@@ -6,7 +6,6 @@ import matplotlib.ticker as ticker
 from utils import scrape_data, get_data_from_csv
 
 
-
 st.set_page_config(
     page_title="Scrape Data App",
     layout="wide"

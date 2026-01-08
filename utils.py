@@ -1,6 +1,6 @@
 from bs4 import BeautifulSoup as bs
-from requests import get
 import pandas as pd
+from requests import get
 
 
 categories = [
@@ -12,7 +12,7 @@ categories = [
     {
         "id": 2,
         "label": "Motorcycles",
-        "url": " https://dakar-auto.com/senegal/motos-and-scooters-3"
+        "url": "https://dakar-auto.com/senegal/motos-and-scooters-3"
     },
     {
         "id": 3,
@@ -21,7 +21,7 @@ categories = [
     }
 ]
 
-def scrape_data(category_id, nb_pages):
+def scrape_data(category_id: int, nb_pages: int):
     selected_category = next((cat for cat in categories if str(cat["id"]) == str(category_id)), None)
     if not selected_category:
         print("Invalid category selected.")
@@ -79,7 +79,7 @@ def scrape_data(category_id, nb_pages):
     df = pd.DataFrame(items)
     return df
 
-def get_data_from_csv(category_id, dashboard=False):
+def get_data_from_csv(category_id: int, dashboard: bool = False):
     selected_category = next((cat for cat in categories if str(cat["id"]) == str(category_id)), None)
     if not selected_category:
         print("Invalid category selected.")
@@ -97,7 +97,7 @@ def clean_data_for_dashboard(df: pd.DataFrame):
     df['brand'] = df['brand'].apply(lambda x: x.split(' ')[0] if isinstance(x, str) else x)
     def convert_price(price):
         if isinstance(price, str):
-            price = price.strip().replace('\u202f', '').replace(' ', '')[:-4].replace('FCFA', '')
+            price = price.strip().replace('\u202f', '').replace(' ', '')[:-4]
             if price == 'NC':
                 return None
             try:
